@@ -1,0 +1,215 @@
+<mvc:View controllerName="dataform.controller.data"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+
+    <Page id="_IDGenPage" title="{i18n>title}">
+
+        <Select id="Select" change="onSelectionChange" width="200px">
+            <items>
+                <core:Item id="_IDGenItem3" key=""  text="{i18n>select}"/>
+                <core:Item id="_IDGenItem" key="product" text="{i18n>product}"/>
+                <core:Item id="_IDGenItem1" key="category" text="{i18n>category}"/>
+                <core:Item id="_IDGenItem2" key="supplier" text="{i18n>supplier}"/>
+            </items>
+        </Select>
+
+         <f:SimpleForm id="productForm" 
+            layout="ResponsiveGridLayout"
+            editable="false"
+			labelSpanXL="3"
+			labelSpanL="2"
+			labelSpanM="3"
+			labelSpanS="4"
+			adjustLabelSpan="false"
+			emptySpanXL="4"
+			emptySpanL="5"
+			emptySpanM="4"
+			emptySpanS="0"
+			columnsXL="1"
+			columnsL="1"
+			columnsM="1"
+            visible="false">
+
+            <Title id="_IDGenTitle" text="{i18n>Product Details}" />
+    <f:content>
+        <Label id="ID" text="{i18n>id}"/>
+        <Input id="ID1" />
+
+        <Label id="Description" text="{i18n>description}"></Label>
+        <Input id="Description2" />
+
+        <Label id="Name" text="{i18n>name}"/>
+        <Input id="Name1"/>
+
+        <Label id="_IDGenLabel2" text="{i18n>price}"/>
+
+     <HBox id="_IDGenHBox">
+          <Input id="_IDGenInput2" value="$"/>
+          <Input id="Price1" type="Number">
+            <layoutData>
+                <FlexItemData id="_IDGenFlexItemData" growFactor="4"/>
+            </layoutData>
+        </Input>
+
+     </HBox>
+
+        <Label id="Rating" text="{i18n>rating}"/>
+        <Input id="Rating1"/>
+
+        <Label id="_IDGenLabel" text="{i18n>releaseDate}"/>
+                <DatePicker id="datePicker"
+                displayFormat="MM/dd/yyyy"/>
+
+        <Toolbar id="_IDGenToolbar1">
+        <ToolbarSpacer id="_IDGenToolbarSpacer2"/>
+        <Button id="_IDGenButton" text="{i18n>addItem}" press="onAdd" ></Button>
+        </Toolbar>
+    </f:content>
+</f:SimpleForm>
+
+
+<f:SimpleForm id="categoryForm" 
+layout="ResponsiveGridLayout"
+            editable="false"
+			labelSpanXL="3"
+			labelSpanL="2"
+			labelSpanM="3"
+			labelSpanS="4"
+			adjustLabelSpan="false"
+			emptySpanXL="4"
+			emptySpanL="5"
+			emptySpanM="4"
+			emptySpanS="0"
+			columnsXL="1"
+			columnsL="1"
+			columnsM="1"
+            visible="false">
+
+<Title id="_IDGenTitle1" text="{i18n>categoryDetails}" visible="false" />
+    <f:content>
+        <Label id="_IDGenLabel6" text="{i18n>id}" />
+        <Input id="ID3" />
+
+        <Label id="_IDGenLabel5" text="{i18n>categoryName}"/>
+        <Input id="CategoryName" />
+
+        <Toolbar id="_IDGenToolbar2">
+            <ToolbarSpacer id="_IDGenToolbarSpacer3"/>
+            <Button id="_IDGenButton3" text="{i18n>addItem}" press="onAdd"/>
+        </Toolbar>
+
+    </f:content>
+</f:SimpleForm>
+
+<f:SimpleForm id="supplierForm" 
+layout="ResponsiveGridLayout"
+            editable="false"
+			labelSpanXL="3"
+			labelSpanL="2"
+			labelSpanM="3"
+			labelSpanS="4"
+			adjustLabelSpan="false"
+			emptySpanXL="4"
+			emptySpanL="5"
+			emptySpanM="4"
+			emptySpanS="0"
+			columnsXL="1"
+			columnsL="1"
+			columnsM="1"
+            visible="false">
+
+<Title id="_IDGenTitle2" text="{i18n>supplierDetails}" visible="false"/>
+    <f:content>
+
+       <Label id="_IDGenLabel9"  text="{i18n>id}" />
+        <Input id="ID2"/>
+        
+        <Label id="_IDGenLabel7" text="{i18n>address}" />
+        <Input id="Address"/>
+
+        <Toolbar id="_IDGenToolbar3">
+            <ToolbarSpacer id="_IDGenToolbarSpacer4"/>
+            <Button id="_IDGenButton6" text="{i18n>addItem}" press="onAdd"/>
+        </Toolbar>  
+
+    </f:content>
+</f:SimpleForm>
+
+
+        <Table id="dataTable" items="{/data}" >
+            <columns>
+                <Column id="_IDGenColumn"><Text id="_IDGenText1" text="{i18n>id}"/></Column>
+<Column id="_IDGenColumn1"><Text id="_IDGenText2" text="{i18n>name}"/></Column>
+<Column id="_IDGenColumn2"><Text id="_IDGenText3" text="{i18n>description}"/></Column>
+<Column id="_IDGenColumn3"><Text id="_IDGenText4" text="{i18n>price}"/></Column>
+<Column id="_IDGenColumn4"><Text id="_IDGenText5" text="{i18n>rating}"/></Column>
+<Column id="_IDGenColumn5"><Text id="_IDGenText6" text="{i18n>releaseDate}"/></Column>
+<Column id="_IDGenColumn7"><Text id="_IDGenText23" text="Action"/></Column>
+            </columns>
+
+            <items>
+                <ColumnListItem id="_IDGenColumnListItem">
+                    <cells>
+                        <Text id="_IDGenText7" text="{ID}" />
+                        <Text id="_IDGenText8" text="{Name}" />
+                        <Text id="_IDGenText9" text="{Description}" />
+                        <Text id="_IDGenText10" text="{Price}" />
+                        <Text id="_IDGenText11" text="{Rating}" />
+                        <Text id="_IDGenText12" text="{
+                            path: 'ReleaseDate',
+                            formatter: '.formatDate'
+                        }"/>
+
+                        <Button id="_IDGenButton2" icon="sap-icon://delete"  press="onDeleteRow"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <footer>
+    <Toolbar id="_IDGenToolbar">
+        <ToolbarSpacer id="_IDGenToolbarSpacer1"/>
+        <Button id="_IDGenButton1" text="{i18n>save}" press="Save"/>
+    </Toolbar>
+</footer>
+
+<Table id="categoryTable" items="{/categoryData}" visible="false">
+    <columns>
+        <Column id="_IDGenColumn6"><Text id="_IDGenText13" text="{i18n>id}"/></Column>
+        <Column id="_IDGenColumn8"><Text id="_IDGenText14" text="{i18n>categoryName}"/></Column>
+        <Column id="_IDGenColumn9"><Text id="_IDGenText15" text="Action"/>
+        </Column>
+    </columns>
+
+    <items>
+        <ColumnListItem id="_IDGenColumnListItem1">
+            <cells>
+                <Text id="_IDGenText16" text="{ID}" />
+                <Text id="_IDGenText17" text="{Name}" />
+                <Button id="_IDGenButton4" icon="sap-icon://delete" press="onDeleteCategory"/>
+            </cells>
+        </ColumnListItem>
+    </items>
+</Table>
+<Table id="supplierTable" items="{/supplierData}" visible="false">
+    <columns>
+        <Column id="_IDGenColumn10"><Text id="_IDGenText18" text="{i18n>id}"/></Column>
+        <Column id="_IDGenColumn11"><Text id="_IDGenText19" text="{i18n>address}"/></Column>
+        <Column id="_IDGenColumn12"><Text id="_IDGenText20" text="Action"/></Column>
+    </columns>
+
+    <items>
+        <ColumnListItem id="_IDGenColumnListItem2">
+            <cells>
+                <Text id="_IDGenText21" text="{ID}" />
+                <Text id="_IDGenText22" text="{Address}" />
+                <Button id="_IDGenButton5" icon="sap-icon://delete" press="onDeleteSupplier"/>
+            </cells>
+        </ColumnListItem>
+    </items>
+</Table>
+           
+    </Page>
+</mvc:View>
